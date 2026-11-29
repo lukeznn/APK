@@ -27,9 +27,13 @@ jobs:
         run: |
           unzip -o Relatorio_Em_PDF_Android_GitHub.zip -d extracted
           test -f extracted/RelatorioEmPDF_Android/settings.gradle
+          test -f extracted/RelatorioEmPDF_Android/app/src/main/java/br/com/relatorioempdf/MainActivity.java
+          test -f extracted/RelatorioEmPDF_Android/app/src/main/assets/index.html
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build debug APK
         working-directory: extracted/RelatorioEmPDF_Android
